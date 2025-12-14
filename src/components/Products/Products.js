@@ -8,7 +8,7 @@ const Products = () => {
 
   return (
     <section>
-      {products.map((id, name, title, colors, sizes, basePrice) => (
+      {products.map(({ id, name, title, colors, sizes, basePrice }) => (
         <Product
           key={uuidv4()}
           id={id}
