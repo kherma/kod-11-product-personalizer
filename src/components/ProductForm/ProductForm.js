@@ -1,8 +1,7 @@
 import styles from './ProductForm.module.scss';
-import { v4 as uuidv4 } from 'uuid';
-import clsx from 'clsx';
 import Button from '../Button/Button';
-import { capitalize } from '../../utils/utils';
+import OptionSize from './ProductFormOption/OptionSize';
+import OptionColor from './ProductFormOption/OptionColor';
 
 const ProductForm = ({
   handleSubmit,
@@ -15,39 +14,16 @@ const ProductForm = ({
 }) => {
   return (
     <form onSubmit={handleSubmit}>
-      <div className={styles.sizes}>
-        <h3 className={styles.optionLabel}>Sizes</h3>
-        <ul className={styles.choices}>
-          {sizes.map((size) => (
-            <li key={uuidv4()}>
-              <button
-                onClick={handleSizeChange(size)}
-                type='button'
-                className={size.name === currentSize.name ? styles.active : ''}
-              >
-                {size.name}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className={styles.colors}>
-        <h3 className={styles.optionLabel}>Colors</h3>
-        <ul className={styles.choices}>
-          {colors.map((color) => (
-            <li key={uuidv4()}>
-              <button
-                onClick={handleColorChange(color)}
-                type='button'
-                className={clsx(
-                  styles[`color${capitalize(color)}`],
-                  color === currentColor && styles.active
-                )}
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <OptionSize
+        sizes={sizes}
+        handleSizeChange={handleSizeChange}
+        currentSize={currentSize}
+      />
+      <OptionColor
+        colors={colors}
+        handleColorChange={handleColorChange}
+        currentColor={currentColor}
+      />
       <Button className={styles.button}>
         <span className='fa fa-shopping-cart' />
       </Button>
