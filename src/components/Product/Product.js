@@ -10,6 +10,16 @@ const Product = ({ id, name, title, colors, sizes, basePrice }) => {
 
   const capitalize = (word) => word.charAt(0).toUpperCase() + word.slice(1);
 
+  const getPrice = () => basePrice + currentSize.additionalPrice;
+
+  const handleColorChange = (color) => {
+    return () => setCurrentColor(color);
+  };
+
+  const handleSizeChange = (size) => {
+    return () => setCurrentSize(size);
+  };
+
   return (
     <article className={styles.product}>
       <div className={styles.imageContainer}>
@@ -22,19 +32,22 @@ const Product = ({ id, name, title, colors, sizes, basePrice }) => {
       <div>
         <header>
           <h2 className={styles.name}>{title}</h2>
-          <span className={styles.price}>Price: {basePrice}$</span>
+          <span className={styles.price}>Price: {getPrice()}$</span>
         </header>
         <form>
           <div className={styles.sizes}>
             <h3 className={styles.optionLabel}>Sizes</h3>
             <ul className={styles.choices}>
-              {sizes.map(({ name }) => (
+              {sizes.map((size) => (
                 <li key={uuidv4()}>
                   <button
+                    onClick={handleSizeChange(size)}
                     type='button'
-                    className={name === currentSize.name ? styles.active : ''}
+                    className={
+                      size.name === currentSize.name ? styles.active : ''
+                    }
                   >
-                    {name}
+                    {size.name}
                   </button>
                 </li>
               ))}
@@ -46,6 +59,7 @@ const Product = ({ id, name, title, colors, sizes, basePrice }) => {
               {colors.map((color) => (
                 <li key={uuidv4()}>
                   <button
+                    onClick={handleColorChange(color)}
                     type='button'
                     className={clsx(
                       styles[`color${capitalize(color)}`],
