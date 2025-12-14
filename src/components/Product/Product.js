@@ -2,10 +2,13 @@ import { useState } from 'react';
 import styles from './Product.module.scss';
 import clsx from 'clsx';
 import Button from '../Button/Button';
+import { v4 as uuidv4 } from 'uuid';
 
 const Product = ({ id, name, title, colors, sizes, basePrice }) => {
   const [currentColor, setCurrentColor] = useState(colors[0]);
   const [currentSize, setCurrentSize] = useState(sizes[0]);
+
+  const capitalize = (word) => word.charAt(0).toUpperCase() + word.slice(1);
 
   return (
     <article className={styles.product}>
@@ -25,37 +28,32 @@ const Product = ({ id, name, title, colors, sizes, basePrice }) => {
           <div className={styles.sizes}>
             <h3 className={styles.optionLabel}>Sizes</h3>
             <ul className={styles.choices}>
-              <li>
-                <button type='button' className={styles.active}>
-                  S
-                </button>
-              </li>
-              <li>
-                <button type='button'>M</button>
-              </li>
-              <li>
-                <button type='button'>L</button>
-              </li>
-              <li>
-                <button type='button'>XL</button>
-              </li>
+              {sizes.map(({ name }) => (
+                <li key={uuidv4()}>
+                  <button
+                    type='button'
+                    className={name === currentSize.name ? styles.active : ''}
+                  >
+                    {name}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
           <div className={styles.colors}>
             <h3 className={styles.optionLabel}>Colors</h3>
             <ul className={styles.choices}>
-              <li>
-                <button
-                  type='button'
-                  className={clsx(styles.colorBlack, styles.active)}
-                />
-              </li>
-              <li>
-                <button type='button' className={clsx(styles.colorRed)} />
-              </li>
-              <li>
-                <button type='button' className={clsx(styles.colorWhite)} />
-              </li>
+              {colors.map((color) => (
+                <li key={uuidv4()}>
+                  <button
+                    type='button'
+                    className={clsx(
+                      styles[`color${capitalize(color)}`],
+                      color === currentColor && styles.active
+                    )}
+                  />
+                </li>
+              ))}
             </ul>
           </div>
           <Button className={styles.button}>
