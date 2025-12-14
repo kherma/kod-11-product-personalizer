@@ -2,6 +2,7 @@ import { useState } from 'react';
 import styles from './Product.module.scss';
 import clsx from 'clsx';
 import Button from '../Button/Button';
+import ProductImage from '../ProductImage/ProductImage';
 import { v4 as uuidv4 } from 'uuid';
 
 const Product = ({ id, name, title, colors, sizes, basePrice }) => {
@@ -33,13 +34,7 @@ const Product = ({ id, name, title, colors, sizes, basePrice }) => {
 
   return (
     <article className={styles.product}>
-      <div className={styles.imageContainer}>
-        <img
-          className={styles.image}
-          alt={title}
-          src={`${process.env.PUBLIC_URL}/images/products/shirt-${name}--${currentColor}.jpg`}
-        />
-      </div>
+      <ProductImage name={name} currentColor={currentColor} title={title} />
       <div>
         <header>
           <h2 className={styles.name}>{title}</h2>
